@@ -5,45 +5,29 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <!-- Primary Meta Tags -->
-    <meta name="title" content="BRACE: Bracketed RAW Flicker-Banding Removal">
+    <title>Bricker to BRACE: A Bracket Exposure RAW Dataset and Restoration Model for Flicker-Banding</title>
     <meta name="description"
-        content="BRACE proposes a multi-frame restoration model that utilizes frequency-aware banding prior and MSCAM for cross-exposure spatial fusion to remove flicker-banding artifacts.">
-    <meta name="keywords"
-        content="flicker-banding removal, image restoration, bracket exposure, RAW processing, multi-frame restoration, screen capture, computer vision, machine learning">
+        content="Bricker: a bracketed RAW dataset for flicker-banding. BRACE: a multi-frame model that restores the bracket.">
     <meta name="author" content="Zihan Zhou, Libo Zhu, Jue Gong, Zhiyi Zhou, Jiezhang Cao, Yong Guo, Yulun Zhang">
-    <meta name="robots" content="index, follow">
-    <meta name="language" content="English">
+    <meta name="keywords"
+        content="flicker-banding, PWM banding, rolling shutter, bracket exposure, RAW restoration, multi-frame restoration">
 
-    <!-- Open Graph / Facebook -->
     <meta property="og:type" content="article">
-    <meta property="og:site_name" content="Shanghai Jiao Tong University">
-    <meta property="og:title" content="BRACE: Bracketed RAW Flicker-Banding Removal">
+    <meta property="og:title"
+        content="Bricker to BRACE: A Bracket Exposure RAW Dataset and Restoration Model for Flicker-Banding">
     <meta property="og:description"
-        content="BRACE proposes a multi-frame restoration model that utilizes frequency-aware banding prior and MSCAM for cross-exposure spatial fusion to remove flicker-banding artifacts.">
-    <meta property="og:url" content="https://zzh-qwq.github.io/BRACE">
+        content="A bracketed RAW dataset and a multi-frame restoration model for flicker-banding in screen captures.">
+    <meta property="og:url" content="https://zzh-qwq.github.io/BRACE/">
     <meta property="og:image" content="https://zzh-qwq.github.io/BRACE/assets/figs/title_graph.jpg">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="BRACE - Bracketed RAW Flicker-Banding Removal">
-    <meta property="article:published_time" content="2026-05-27T00:00:00.000Z">
-    <meta property="article:author" content="Zihan Zhou">
-    <meta property="article:section" content="Research">
-    <meta property="article:tag" content="flicker-banding removal">
-    <meta property="article:tag" content="bracket exposure">
 
-    <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:site" content="@SJTU_AI">
-    <meta name="twitter:creator" content="@ZZH_qwq">
-    <meta name="twitter:title" content="BRACE: Bracketed RAW Flicker-Banding Removal">
+    <meta name="twitter:title" content="Bricker to BRACE: Flicker-Banding Dataset and Restoration Model">
     <meta name="twitter:description"
-        content="BRACE proposes a multi-frame restoration model that utilizes frequency-aware banding prior and MSCAM for cross-exposure spatial fusion to remove flicker-banding artifacts.">
+        content="A bracketed RAW dataset and a multi-frame restoration model for flicker-banding in screen captures.">
     <meta name="twitter:image" content="https://zzh-qwq.github.io/BRACE/assets/figs/title_graph.jpg">
-    <meta name="twitter:image:alt" content="BRACE - Bracketed RAW Flicker-Banding Removal">
 
-    <!-- Academic/Research Specific -->
-    <meta name="citation_title" content="BRACE: Bracketed RAW Flicker-Banding Removal">
+    <meta name="citation_title"
+        content="Bricker to BRACE: A Bracket Exposure RAW Dataset and Restoration Model for Flicker-Banding">
     <meta name="citation_author" content="Zhou, Zihan">
     <meta name="citation_author" content="Zhu, Libo">
     <meta name="citation_author" content="Gong, Jue">
@@ -51,528 +35,596 @@
     <meta name="citation_author" content="Cao, Jiezhang">
     <meta name="citation_author" content="Guo, Yong">
     <meta name="citation_author" content="Zhang, Yulun">
+    <meta name="citation_conference_title" content="Advances in Neural Information Processing Systems (NeurIPS)">
     <meta name="citation_publication_date" content="2026">
-    <meta name="citation_conference_title" content="arXiv preprint">
     <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2606.29845.pdf">
 
-    <!-- Additional SEO -->
-    <meta name="theme-color" content="#2563eb">
-    <meta name="msapplication-TileColor" content="#2563eb">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="theme-color" content="#f8f8f5">
 
-    <!-- Preconnect for performance -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preconnect" href="https://ajax.googleapis.com">
-    <link rel="preconnect" href="https://documentcloud.adobe.com">
-    <link rel="preconnect" href="https://cdn.jsdelivr.net">
-
-
-    <title>BRACE: Bracketed RAW Flicker-Banding Removal | Academic Research</title>
-
-    <!-- Favicon and App Icons -->
     <link rel="icon" type="image/x-icon" href="assets/images/favicon.ico">
-    <link rel="apple-touch-icon" href="assets/images/favicon.ico">
+    <link rel="stylesheet" href="assets/css/page.css">
+    <link rel="stylesheet" href="assets/css/fbdemo.css">
 
-    <!-- Critical CSS - Load synchronously -->
-    <link rel="stylesheet" href="assets/css/bulma.min.css">
-    <link rel="stylesheet" href="assets/css/index.css">
-
-    <!-- Non-critical CSS - Load asynchronously -->
-    <link rel="preload" href="assets/css/bulma-carousel.min.css" as="style"
-        onload="this.onload=null;this.rel='stylesheet'">
-    <link rel="preload" href="assets/css/bulma-slider.min.css" as="style"
-        onload="this.onload=null;this.rel='stylesheet'">
-    <link rel="preload" href="assets/css/fontawesome.all.min.css" as="style"
-        onload="this.onload=null;this.rel='stylesheet'">
-    <link rel="preload" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css" as="style"
-        onload="this.onload=null;this.rel='stylesheet'">
-
-    <!-- Fallback for browsers that don't support preload -->
-    <noscript>
-        <link rel="stylesheet" href="assets/css/bulma-carousel.min.css">
-        <link rel="stylesheet" href="assets/css/bulma-slider.min.css">
-        <link rel="stylesheet" href="assets/css/fontawesome.all.min.css">
-        <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
-    </noscript>
-
-    <!-- Fonts - Optimized loading -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-    <!-- Defer non-critical JavaScript -->
-    <script defer src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-    <script defer src="https://documentcloud.adobe.com/view-sdk/main.js"></script>
-    <script defer src="assets/js/fontawesome.all.min.js"></script>
-    <script defer src="assets/js/bulma-carousel.min.js"></script>
-    <script defer src="assets/js/bulma-slider.min.js"></script>
-    <script defer src="assets/js/index.js"></script>
-
-    <!-- img-comparison-slider -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/img-comparison-slider@8/dist/styles.css">
-    <script type="module" src="https://cdn.jsdelivr.net/npm/img-comparison-slider@8/dist/index.js"></script>
-
-    <!-- Structured Data for Academic Papers -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "ScholarlyArticle",
-      "headline": "BRACE: Bracketed RAW Flicker-Banding Removal",
-      "description": "BRACE proposes a multi-frame restoration model that utilizes frequency-aware banding prior and MSCAM for cross-exposure spatial fusion to remove flicker-banding artifacts.",
+      "headline": "Bricker to BRACE: A Bracket Exposure RAW Dataset and Restoration Model for Flicker-Banding",
       "author": [
-        {
-          "@type": "Person",
-          "name": "Zihan Zhou",
-          "affiliation": {
-            "@type": "Organization",
-            "name": "Shanghai Jiao Tong University"
-          }
-        },
-        {
-          "@type": "Person",
-          "name": "Libo Zhu",
-          "affiliation": {
-            "@type": "Organization",
-            "name": "Shanghai Jiao Tong University"
-          }
-        },
-        {
-          "@type": "Person",
-          "name": "Yulun Zhang",
-          "affiliation": {
-            "@type": "Organization",
-            "name": "Shanghai Jiao Tong University"
-          }
-        }
+        {"@type": "Person", "name": "Zihan Zhou"},
+        {"@type": "Person", "name": "Libo Zhu"},
+        {"@type": "Person", "name": "Jue Gong"},
+        {"@type": "Person", "name": "Zhiyi Zhou"},
+        {"@type": "Person", "name": "Jiezhang Cao"},
+        {"@type": "Person", "name": "Yong Guo"},
+        {"@type": "Person", "name": "Yulun Zhang"}
       ],
-      "datePublished": "2026-05-27",
-      "publisher": {
-        "@type": "Organization",
-        "name": "arXiv"
-      },
-      "url": "https://zzh-qwq.github.io/BRACE",
-      "image": "https://zzh-qwq.github.io/BRACE/assets/figs/title_graph.jpg",
-      "keywords": ["flicker-banding removal", "image restoration", "bracket exposure", "RAW processing", "multi-frame restoration", "screen capture"],
-      "abstract": "Flicker-banding (FB) arises from temporal aliasing between a camera's rolling shutter and a display's brightness modulation, degrading screen-captured image readability with color shifts and jagged patterns. We construct Bricker, a synthetic-real bracketed RAW dataset, and propose BRACE, a multi-frame restoration model with frequency-aware banding prior and MSCAM for cross-exposure spatial fusion.",
-      "citation": "@article{zhou2026brace, title={{BRACE}: Bracketed RAW Flicker-Banding Removal}, author={Zihan, Zhou and Libo, Zhu and Jue, Gong and Zhiyi, Zhou and Jiezhang, Cao and Yong, Guo and Yulun, Zhang}, journal={arXiv preprint arXiv:2606.29845}, year={2026}}",
-      "isAccessibleForFree": true,
-      "license": "https://creativecommons.org/licenses/by/4.0/",
-      "mainEntity": {
-        "@type": "WebPage",
-        "@id": "https://zzh-qwq.github.io/BRACE"
-      },
-      "about": [
-        {
-          "@type": "Thing",
-          "name": "Image Restoration"
-        },
-        {
-          "@type": "Thing",
-          "name": "Multi-frame Processing"
-        },
-        {
-          "@type": "Thing",
-          "name": "RAW Image Processing"
-        }
-      ]
+      "datePublished": "2026",
+      "publisher": {"@type": "Organization", "name": "NeurIPS"},
+      "url": "https://zzh-qwq.github.io/BRACE/",
+      "image": "https://zzh-qwq.github.io/BRACE/assets/figs/title_graph.jpg"
     }
     </script>
-
-    <!-- Website/Organization Structured Data -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Organization",
-      "name": "Shanghai Jiao Tong University",
-      "url": "https://www.sjtu.edu.cn/",
-      "sameAs": [
-        "https://github.com/ZZH-qwq"
-      ]
-    }
-    </script>
-
-    <!-- Custom styles for img-comparison-slider -->
-    <style>
-        .before,
-        .after {
-            margin: 0;
-        }
-
-        .before figcaption,
-        .after figcaption {
-            background: #fff;
-            border: 1px solid #c0c0c0;
-            border-radius: 8px;
-            color: #2e3452;
-            opacity: 0.8;
-            padding: 8px;
-            position: absolute;
-            bottom: 0px;
-            transform: translateY(-50%);
-            line-height: 100%;
-            font-size: 14px;
-        }
-
-        .before figcaption {
-            left: 12px;
-        }
-
-        .after figcaption {
-            right: 12px;
-        }
-    </style>
-
 </head>
 
 <body>
+    <div class="wrap">
 
-    <!-- Scroll to Top Button -->
-    <button class="scroll-to-top" onclick="scrollToTop()" title="Scroll to top" aria-label="Scroll to top">
-        <i class="fas fa-chevron-up"></i>
-    </button>
+        <header class="topbar">
+            <span>Bracket exposure RAW restoration</span>
+            <div class="right">
+                <span>NeurIPS 2026</span>
+                <span class="dim">SJTU</span>
+            </div>
+        </header>
 
-    <main id="main-content">
+        <!-- ---------------------------------------------------------------- -->
         <section class="hero">
-            <div class="hero-body">
-                <div class="container is-max-desktop">
-                    <div class="columns is-centered">
-                        <div class="column has-text-centered">
-                            <h1 class="title is-1 publication-title">Bricker to BRACE: A Bracket Exposure RAW Dataset
-                                and Restoration Model for Flicker-Banding</h1>
-                            <div class="is-size-5 publication-authors">
-                                <span class="author-block">
-                                    <a href="https://github.com/ZZH-qwq" target="_blank">Zihan
-                                        Zhou</a><sup>1*</sup>,</span>
-                                <span class="author-block">
-                                    <a href="https://github.com/libozhu03" target="_blank">Libo
-                                        Zhu</a><sup>1*</sup>,</span>
-                                <span class="author-block">
-                                    <a href="https://github.com/gobunu" target="_blank">Jue Gong</a><sup>1</sup>,</span>
-                                <span class="author-block">
-                                    <a href="https://github.com/ZhiyiZZhou" target="_blank">Zhiyi
-                                        Zhou</a><sup>1</sup>,</span>
-                                <span class="author-block">
-                                    <a href="#" target="_blank">Jiezhang Cao</a><sup>1</sup>,</span>
-                                <span class="author-block">
-                                    <a href="#" target="_blank">Yong Guo</a><sup>1</sup>,</span>
-                                <span class="author-block">
-                                    <a href="http://yulunzhang.com/" target="_blank">Yulun Zhang</a><sup>1</sup>
-                                </span>
+            <h1><b>Bricker to BRACE:</b> A Bracket Exposure RAW Dataset and Restoration Model for Flicker-Banding</h1>
+
+            <div class="meta-row">
+                <div>
+                    <div class="authors">
+                        <a href="https://github.com/ZZH-qwq">Zihan Zhou</a><sup>1,*</sup>,
+                        <a href="https://github.com/libozhu03">Libo Zhu</a><sup>1,*</sup>,
+                        <a href="https://github.com/gobunu">Jue Gong</a><sup>1</sup>,
+                        <a href="https://github.com/ZhiyiZZhou">Zhiyi Zhou</a><sup>1</sup>,
+                        Jiezhang Cao<sup>1,&dagger;</sup>,
+                        Yong Guo<sup>1</sup>,
+                        <a href="http://yulunzhang.com/">Yulun Zhang</a><sup>1,&dagger;</sup>
+                    </div>
+                    <div class="affil">
+                        <span>Shanghai Jiao Tong University</span><br>
+                        <sup>*</sup> equal contribution &nbsp;&middot;&nbsp; <sup>&dagger;</sup> corresponding
+                    </div>
+
+                    <div class="links">
+                        <a class="btn is-solid" href="https://arxiv.org/pdf/2606.29845.pdf" target="_blank"
+                            rel="noopener"><span class="tick"></span>Paper</a>
+                        <a class="btn" href="https://github.com/ZZH-qwq/BRACE" target="_blank" rel="noopener">Code</a>
+                        <a class="btn" href="https://huggingface.co/datasets/ZZH-qwq/Bricker" target="_blank"
+                            rel="noopener">Dataset</a>
+                        <a class="btn" href="https://huggingface.co/ZZH-qwq/BRACE" target="_blank"
+                            rel="noopener">Weights</a>
+                    </div>
+                </div>
+
+                <p class="abstract-brief">
+                    Phone cameras and screens refresh on different clocks, so photos of a screen come back striped.
+                    Bricker records each screen at five exposures with one clean reference; BRACE removes the stripes
+                    from that set.
+                </p>
+            </div>
+
+            <figure class="fig">
+                <a class="zoom" href="assets/figs/title_graph.jpg" target="_blank" rel="noopener"><img
+                        src="assets/figs/title_graph.jpg" fetchpriority="high" width="2200" height="695"
+                        alt="Overview of the Bricker dataset and BRACE results"></a>
+            </figure>
+        </section>
+
+        <!-- ---------------------------------------------------------------- -->
+        <section class="sec" id="problem">
+            <div class="sec-head">
+                <div class="num"><i></i>01 &nbsp;Formulation</div>
+                <div>
+                    <h2>Where the stripes come from</h2>
+                    <p class="lede">A panel needs region-dependent dimming to reach its brightness range, and that is
+                        what turns a clean PWM band into colour shifts, compound periods and jagged seams.</p>
+                </div>
+            </div>
+
+            <figure class="fig">
+                <a class="zoom" href="assets/figs/complex_banding.jpg" target="_blank" rel="noopener"><img
+                        src="assets/figs/complex_banding.jpg" width="2200" height="695"
+                        alt="Rolling shutter against PWM, region-dependent dimming, colour shift, compound FB and jagged FB"></a>
+                <figcaption><span class="label">Fig. 1</span>Rendered with the same simulator as the dataset.
+                    <b>(a)</b> rolling shutter against PWM. <b>(b)</b> duty cycle follows local brightness, so the
+                    stripe period drifts. <b>(c)</b> colour shift. <b>(d)</b> compound periodicity. <b>(e)</b> tile
+                    phase offsets.</figcaption>
+            </figure>
+
+            <div class="anat">
+                <div class="item">
+                    <h3><span>c</span>Colour shift</h3>
+                    <p>Subpixels PWM independently, so a row samples them out of phase: orange reads red or green.</p>
+                </div>
+                <div class="item">
+                    <h3><span>d</span>Compound</h3>
+                    <p>Inner cycles inside an outer cycle put fine bands on coarse ones, and the beat moves with
+                        exposure.</p>
+                </div>
+                <div class="item">
+                    <h3><span>e</span>Jagged</h3>
+                    <p>Tiles run at fixed phase offsets, so stripes break into stairs at the seams.</p>
+                </div>
+            </div>
+
+            <div class="demo">
+                <div class="stage" id="fb-exposure">
+                    <div class="stage-top">
+                        <div class="tabs" role="tablist" aria-label="Scene" data-role="tabs">
+                            <button class="tab is-active" data-scene="anime" role="tab" aria-selected="true">Scene</button>
+                            <button class="tab" data-scene="gray" role="tab" aria-selected="false">Grey ramp</button>
+                            <button class="tab" data-scene="orange" role="tab" aria-selected="false">Colour ramp</button>
+                        </div>
+                    </div>
+
+                    <div class="panels">
+                        <div class="stage-loading is-on" data-role="loading"><span class="spinner"></span><span
+                                data-role="loading-text">loading</span></div>
+                        <figure class="panel">
+                            <div class="canvas-wrap"><canvas data-role="render" width="1200" height="750"
+                                    aria-label="Rendered capture"></canvas></div>
+                            <figcaption><span class="tag">Capture</span></figcaption>
+                        </figure>
+                        <figure class="panel">
+                            <div class="canvas-wrap"><canvas data-role="mask" width="1200" height="750"
+                                    aria-label="Flicker-banding mask"></canvas></div>
+                            <figcaption>
+                                <span class="tag">FB mask</span>
+                                <span class="legend"><span class="bar"></span>0&times; 1&times; 2&times;+</span>
+                            </figcaption>
+                        </figure>
+                    </div>
+
+                    <div class="controls">
+                        <button class="play" data-role="play" aria-label="Play"><svg viewBox="0 0 16 16"
+                                aria-hidden="true">
+                                <path class="icon-play" d="M4.2 2.4v11.2L13.4 8z" />
+                                <g class="icon-pause">
+                                    <rect x="3.4" y="2.4" width="3.2" height="11.2" rx="0" />
+                                    <rect x="9.4" y="2.4" width="3.2" height="11.2" rx="0" />
+                                </g>
+                            </svg></button>
+                        <div class="filmstrip" data-role="filmstrip" role="slider" tabindex="0"
+                            aria-label="Exposure time" aria-valuemin="0" aria-valuemax="59" aria-valuenow="0"
+                            aria-valuetext="1/10,000 s">
+                            <div class="film-track">
+                                <div class="film-thumbs" data-role="thumbs"></div>
+                                <div class="film-cursor" data-role="cursor"></div>
+                                <div class="cycle-mark" style="--cycle:0.761"><span>1 PWM cycle</span></div>
                             </div>
+                        </div>
+                        <div class="readout">
+                            <div class="main" data-role="readout">1/10,000 s</div>
+                            <div class="sub" data-role="readout-sub">&times;1.0 &middot; 0.03 PWM cycles</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="caption"><span class="label">Exposure</span><span>Drag along the strip. Banding fades as exposure lengthens, and its shape depends on what the screen is showing.</span></div>
+            </div>
+        <div class="demo">
+                <div class="fb-complex">
+                    <div class="fb-tabs">
+                        <div class="tabs" role="tablist" aria-label="Complex FB" data-role="fb-tabs">
+                            <button class="tab is-active" data-mode="color" role="tab" aria-selected="true">Colour
+                                shift</button>
+                            <button class="tab" data-mode="chunk" role="tab" aria-selected="false">Jagged FB</button>
+                        </div>
+                    </div>
 
-                            <div class="is-size-5 publication-authors">
-                                <span class="author-block"><sup>1</sup>Shanghai Jiao Tong University
-                                    <br>arXiv preprint 2026</span>
-                                <span class="eql-cntrb"><small><br><sup>*</sup>Indicates Equal
-                                        Contribution</small></span>
-                            </div>
-
-                            <div class="column has-text-centered">
-                                <div class="publication-links">
-                                    <span class="link-block">
-                                        <a href="https://arxiv.org/pdf/2606.29845.pdf" target="_blank"
-                                            class="external-link button is-normal is-rounded is-dark">
-                                            <span class="icon">
-                                                <i class="fas fa-file-pdf"></i>
-                                            </span>
-                                            <span>Paper</span>
-                                        </a>
-                                    </span>
-
-                                    <span class="link-block">
-                                        <a href="https://github.com/ZZH-qwq/BRACE" target="_blank"
-                                            class="external-link button is-normal is-rounded is-dark">
-                                            <span class="icon">
-                                                <i class="fab fa-github"></i>
-                                            </span>
-                                            <span>Code</span>
-                                        </a>
-                                    </span>
-
-                                    <span class="link-block">
-                                        <a href="https://arxiv.org/abs/2606.29845" target="_blank"
-                                            class="external-link button is-normal is-rounded is-dark">
-                                            <span class="icon">
-                                                <i class="ai ai-arxiv"></i>
-                                            </span>
-                                            <span>arXiv</span>
-                                        </a>
-                                    </span>
-
-                                    <span class="link-block">
-                                        <a href="https://github.com/ZZH-qwq/BRACE" target="_blank"
-                                            class="external-link button is-normal is-rounded is-dark">
-                                            <span class="icon">
-                                                <i class="fas fa-database"></i>
-                                            </span>
-                                            <span>Dataset</span>
-                                        </a>
-                                    </span>
+                    <div class="stage mode-pane is-active" id="fb-color">
+                        <div class="panels">
+                            <div class="stage-loading is-on" data-role="loading"><span class="spinner"></span><span
+                                    data-role="loading-text">loading</span></div>
+                            <figure class="panel">
+                                <div class="canvas-wrap"><canvas data-role="render" width="900" height="900"
+                                        aria-label="Rendered capture"></canvas></div>
+                                <figcaption><span class="tag">Capture</span></figcaption>
+                            </figure>
+                            <figure class="panel">
+                                <div class="canvas-wrap"><canvas data-role="source" width="900" height="900"
+                                        aria-label="Source gradient"></canvas></div>
+                                <figcaption><span class="tag">Source</span></figcaption>
+                            </figure>
+                        </div>
+                        <div class="controls">
+                            <button class="play" data-role="play" aria-label="Play"><svg viewBox="0 0 16 16"
+                                    aria-hidden="true">
+                                    <path class="icon-play" d="M4.2 2.4v11.2L13.4 8z" />
+                                    <g class="icon-pause">
+                                        <rect x="3.4" y="2.4" width="3.2" height="11.2" rx="0" />
+                                        <rect x="9.4" y="2.4" width="3.2" height="11.2" rx="0" />
+                                    </g>
+                                </svg></button>
+                            <div class="filmstrip" data-role="filmstrip" role="slider" tabindex="0"
+                                aria-label="Green component" aria-valuemin="0" aria-valuemax="23" aria-valuenow="0"
+                                aria-valuetext="G 255">
+                                <div class="film-track">
+                                    <div class="film-thumbs" data-role="thumbs"></div>
+                                    <div class="film-cursor" data-role="cursor"></div>
                                 </div>
                             </div>
-                        </div>
-                    </div>
-                </div>
-        </section>
-
-
-        <!-- shrink vertical space -->
-        <div style="margin-top: -2rem;"></div>
-
-
-        <!-- Poster / Title image -->
-        <section class="hero poster">
-            <div class="hero-body">
-                <div class="container is-max-desktop">
-                    <img src="assets/figs/title_graph.jpg" alt="BRACE Overview" loading="lazy" />
-                </div>
-            </div>
-        </section>
-        <!-- End Poster image -->
-
-
-        <!-- Image comparison -->
-        <section class="section hero is-small is-light">
-            <div class="container is-max-desktop">
-                <h2 class="title is-3 has-text-centered">Flicker-Banding Removal Results</h2>
-                <div class="columns is-centered has-text-centered">
-                    <div class="column is-one-third">
-                        <img-comparison-slider>
-                            <figure slot="first" class="before">
-                                <img width="100%" src="assets/images/scene1_LQ.jpg">
-                                <figcaption>Input</figcaption>
-                            </figure>
-                            <figure slot="second" class="after">
-                                <img width="100%" src="assets/images/scene1_OURS.jpg">
-                                <figcaption>BRACE</figcaption>
-                            </figure>
-                        </img-comparison-slider>
-                    </div>
-                    <div class="column is-one-third">
-                        <img-comparison-slider>
-                            <figure slot="first" class="before">
-                                <img width="100%" src="assets/images/scene2_LQ.jpg">
-                                <figcaption>Input</figcaption>
-                            </figure>
-                            <figure slot="second" class="after">
-                                <img width="100%" src="assets/images/scene2_OURS.jpg">
-                                <figcaption>BRACE</figcaption>
-                            </figure>
-                        </img-comparison-slider>
-                    </div>
-                    <div class="column is-one-third">
-                        <img-comparison-slider>
-                            <figure slot="first" class="before">
-                                <img width="100%" src="assets/images/scene3_LQ.jpg">
-                                <figcaption>Input</figcaption>
-                            </figure>
-                            <figure slot="second" class="after">
-                                <img width="100%" src="assets/images/scene3_OURS.jpg">
-                                <figcaption>BRACE</figcaption>
-                            </figure>
-                        </img-comparison-slider>
-                    </div>
-                </div>
-            </div>
-        </section>
-        <!-- End image comparison -->
-
-
-        <!-- Paper abstract -->
-        <section class="section hero">
-            <div class="container is-max-desktop">
-                <div class="columns is-centered has-text-centered">
-                    <div class="column is-four-fifths">
-                        <h2 class="title is-3">Abstract</h2>
-                        <div class="content has-text-justified">
-                            <p>
-                                <em>Flicker-banding</em> (FB), arises from temporal aliasing between a camera's rolling
-                                shutter and a display's brightness modulation, degrading screen-captured image
-                                readability with color shifts and jagged patterns. Existing single-frame methods with
-                                simplified parametric stripe models cannot reliably distinguish these artifacts from
-                                genuine texture. To address this, we conduct a systematic analysis of complex FB
-                                morphologies and reveal their significant variation across exposure settings, motivating
-                                a multi-frame bracketed RAW restoration paradigm. We construct <b><em>Bricker</em></b>,
-                                a synthetic–real bracketed RAW dataset built via ray-tracing-based physical simulation
-                                and automated multi-exposure capture tool. We further propose <b><em>BRACE</em></b>:
-                                <b>B</b>racketed <b>R</b>AW Flicker-banding Removal, a multi-frame restoration model
-                                that utilizes <b><em>frequency-aware banding prior</em></b> and a <b><em>multi-scale
-                                        spatial cross-attention modulator (MSCAM)</em></b> for cross-exposure spatial
-                                fusion. We also introduce the <b><em>Stripe Frequency Consistency (SFC)</em></b> metric
-                                to evaluate banding removal. Experiments demonstrate state-of-the-art performance on
-                                both synthetic and real benchmarks. Our dataset and code are available at: <a
-                                    href="https://github.com/ZZH-qwq/BRACE">https://github.com/ZZH-qwq/BRACE</a>.
-                            </p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-        <!-- End paper abstract -->
-
-
-
-        <!-- Methods carousel -->
-        <section class="hero is-small is-light">
-            <div class="hero-body">
-                <div class="container is-max-desktop">
-                    <h2 class="title" style="transform: translateY(1.5rem);">Methods</h2>
-                    <div id="results-carousel" class="carousel results-carousel">
-                        <div class="item">
-                            <img src="assets/figs/complex_banding.jpg" alt="Complex FB morphologies" loading="lazy" />
-                            <h2 class="subtitle has-text-centered">
-                                Complex FB morphologies commonly observed in real captures.
-                            </h2>
-                        </div>
-                        <div class="item">
-                            <img src="assets/figs/simulation_pipeline.jpg" alt="Simulation pipeline" loading="lazy" />
-                            <h2 class="subtitle has-text-centered">
-                                Overview of the proposed synthetic data generation pipeline.
-                            </h2>
-                        </div>
-                        <div class="item">
-                            <img src="assets/figs/real_capture.jpg" alt="Real data capture" loading="lazy" />
-                            <h2 class="subtitle has-text-centered">
-                                Overview of the real data collection process.
-                            </h2>
-                        </div>
-                        <div class="item" style="text-align: center;">
-                            <img src="assets/figs/structure.jpg" alt="BRACE model architecture" loading="lazy" />
-                            <h2 class="subtitle has-text-centered">
-                                Overview of the proposed BRACE model architecture.
-                            </h2>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            </div>
-        </section>
-        <!-- End Methods carousel -->
-
-
-        <!-- Result section -->
-        <section class="section hero is-small">
-            <div class="hero-body">
-                <div class="container is-max-desktop">
-                    <div class="columns is-centered has-text-left">
-                        <div class="column is-five-sixths">
-                            <h2 class="title is-3">Results</h2>
-                            <details>
-                                <summary class="title is-5">Quantitative Comparisons on Bricker's Synthetic and Real
-                                    Benchmark (click to expand)</summary>
-                                <div class="content">
-                                    <p class="has-text-centered">
-                                        <!-- TODO: Replace with actual quantitative results table image -->
-                                        <img src="assets/figs/quant_results.jpg" alt="Quantitative results"
-                                            loading="lazy">
-                                    </p>
-                                </div>
-                            </details>
-                            <details>
-                                <summary class="title is-5">Visual Comparisons on Bricker's Real Benchmark (click to
-                                    expand)</summary>
-                                <div class="content">
-                                    <p class="has-text-centered">
-                                        <!-- TODO: Replace with actual visual comparison image -->
-                                        <img src="assets/figs/visual_results.jpg" alt="Visual results" loading="lazy">
-                                    </p>
-                                </div>
-                            </details>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-        <!-- End result section -->
-
-
-        <!-- Dataset section -->
-        <section class="section hero is-light" id="Dataset">
-            <div class="hero-body">
-                <div class="container is-max-desktop">
-                    <h2 class="title">Bricker Dataset</h2>
-                    <p>
-                        We construct <b>Bricker</b>, a paired synthetic and real multi-frame RAW dataset covering
-                        diverse display types, driving strategies, and capture conditions. The synthetic dataset
-                        contains 1,000 training and 100 test samples, while the real dataset contains 250 training and
-                        40 test samples. Each sample includes a 5-frame bracketed RAW sequence and a corresponding
-                        ground-truth frame.
-                    </p>
-                    <br>
-                    <div class="columns">
-                        <div class="column is-half">
-                            <div class="content">
-                                <h3 class="title is-5">Synthetic Dataset</h3>
-                                <ul>
-                                    <li>Ray-tracing-based physics-driven simulation</li>
-                                    <li>1,000 training / 100 test samples</li>
-                                    <li>5-frame bracketed RAW sequences</li>
-                                    <li>Diverse display types and driving strategies</li>
-                                </ul>
+                            <div class="readout">
+                                <div class="main" data-role="readout">G 255</div>
+                                <div class="sub" data-role="readout-sub">1/2,000 s</div>
                             </div>
                         </div>
-                        <div class="column is-half">
-                            <div class="content">
-                                <h3 class="title is-5">Real-world Dataset</h3>
-                                <ul>
-                                    <li>Automated multi-exposure capture tool</li>
-                                    <li>250 training / 40 test scenes</li>
-                                    <li>Pixel-aligned ground truth via long exposure</li>
-                                    <li>Diverse displays, cameras, and conditions</li>
-                                </ul>
+                    </div>
+
+                    <div class="stage mode-pane" id="fb-chunk">
+                        <div class="panels">
+                            <div class="stage-loading is-on" data-role="loading"><span class="spinner"></span><span
+                                    data-role="loading-text">loading</span></div>
+                            <figure class="panel">
+                                <div class="canvas-wrap"><canvas data-role="render" width="1200" height="750"
+                                        aria-label="Rendered capture"></canvas></div>
+                                <figcaption><span class="tag">Capture</span></figcaption>
+                            </figure>
+                            <figure class="panel">
+                                <div class="canvas-wrap"><canvas data-role="mask" width="1200" height="750"
+                                        aria-label="Flicker-banding mask"></canvas></div>
+                                <figcaption>
+                                    <span class="tag">FB mask</span>
+                                    <span class="legend"><span class="bar"></span>0&times; 1&times; 2&times;+</span>
+                                </figcaption>
+                            </figure>
+                        </div>
+                        <div class="controls">
+                            <button class="play" data-role="play" aria-label="Play"><svg viewBox="0 0 16 16"
+                                    aria-hidden="true">
+                                    <path class="icon-play" d="M4.2 2.4v11.2L13.4 8z" />
+                                    <g class="icon-pause">
+                                        <rect x="3.4" y="2.4" width="3.2" height="11.2" rx="0" />
+                                        <rect x="9.4" y="2.4" width="3.2" height="11.2" rx="0" />
+                                    </g>
+                                </svg></button>
+                            <div class="filmstrip" data-role="filmstrip" role="slider" tabindex="0"
+                                aria-label="Tile phase offset" aria-valuemin="0" aria-valuemax="29" aria-valuenow="0"
+                                aria-valuetext="0 T">
+                                <div class="film-track">
+                                    <div class="film-thumbs" data-role="thumbs"></div>
+                                    <div class="film-cursor" data-role="cursor"></div>
+                                </div>
+                            </div>
+                            <div class="readout">
+                                <div class="main" data-role="readout">0 T</div>
+                                <div class="sub" data-role="readout-sub">1/2,000 s</div>
                             </div>
                         </div>
                     </div>
                 </div>
+                <div class="caption"><span class="label">Decomposition</span><span>Two views of the same artifact. Sweep to change the source colour, or the tile offset.</span></div>
+            </div>
+
+            </section>
+
+        <!-- ---------------------------------------------------------------- -->
+        <section class="sec dataset" id="dataset">
+            <div class="sec-head">
+                <div class="num"><i></i>02 &nbsp;Dataset</div>
+                <div>
+                    <h2>Bricker</h2>
+                    <p class="lede">1,390 sequences of five bracketed RAW frames plus one aligned ground truth, from a
+                        ray-traced simulator and from a phone.</p>
+                </div>
+            </div>
+
+            <figure class="fig">
+                <a class="zoom" href="assets/figs/simulation_pipeline.jpg" target="_blank" rel="noopener"><img
+                        src="assets/figs/simulation_pipeline.jpg" width="2200" height="695"
+                        alt="Simulation pipeline and the resulting masks at five exposures"></a>
+                <figcaption><span class="label">Fig. 2</span>Synthetic subset. Rays from every camera row are
+                    integrated over that row's exposure window, then reverse ISP and noise bring the render into
+                    RAW.</figcaption>
+            </figure>
+
+            <div class="bracket">
+                <figure><img loading="lazy" decoding="async" src="assets/images/bracket_q16.jpg" width="560" height="420"
+                        alt="Bracketed frame at a sixteenth exposure"><figcaption>&times;1/16</figcaption></figure>
+                <figure><img loading="lazy" decoding="async" src="assets/images/bracket_q4.jpg" width="560" height="420"
+                        alt="Bracketed frame at a quarter exposure"><figcaption>&times;1/4</figcaption></figure>
+                <figure><img loading="lazy" decoding="async" src="assets/images/bracket_1x.jpg" width="560" height="420"
+                        alt="Reference frame at nominal exposure"><figcaption>&times;1</figcaption></figure>
+                <figure><img loading="lazy" decoding="async" src="assets/images/bracket_4x.jpg" width="560" height="420"
+                        alt="Bracketed frame at 4 times exposure"><figcaption>&times;4</figcaption></figure>
+                <figure><img loading="lazy" decoding="async" src="assets/images/bracket_16x.jpg" width="560" height="420"
+                        alt="Bracketed frame at 16 times exposure"><figcaption>&times;16</figcaption></figure>
+                <figure class="gt"><img loading="lazy" decoding="async" src="assets/images/bracket_gt.jpg" width="560" height="420"
+                        alt="Aligned ground truth frame"><figcaption>GT</figcaption></figure>
+            </div>
+            <div class="caption wide"><span class="label">Real</span><span>One real scene, shortest exposure first. The ground truth is a long, low-ISO capture with ISO &times; <em>T</em> held fixed.</span></div>
+
+            <div class="split">
+                <table class="spec">
+                    <thead>
+                        <tr>
+                            <th></th>
+                            <th>Bricker-Syn</th>
+                            <th>Bricker-Real</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th>Camera</th>
+                            <td>Global or rolling shutter</td>
+                            <td>Xiaomi 17 Pro</td>
+                        </tr>
+                        <tr>
+                            <th>Display</th>
+                            <td>OLED and LED, varied PWM</td>
+                            <td>Two LED matrix panels</td>
+                        </tr>
+                        <tr>
+                            <th>Sequences</th>
+                            <td class="n">1,000 train / 100 test</td>
+                            <td class="n">250 train / 40 test</td>
+                        </tr>
+                        <tr>
+                            <th>Render size</th>
+                            <td class="n">1024 &times; 1024</td>
+                            <td class="n">1024 &times; 768</td>
+                        </tr>
+                        <tr>
+                            <th>Content</th>
+                            <td colspan="2">Six categories from eight public sources</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="callout">
+                    <div class="card-head">
+                        <div>
+                            <div class="k">Dataset</div>
+                            <div class="v">Bricker</div>
+                        </div>
+                        <span class="ico"><span class="emoji" aria-hidden="true">🤗</span></span>
+                    </div>
+                    <ul>
+                        <li><span>Per sample</span><span>5 + GT frames</span></li>
+                        <li><span>Format</span><span>RAW .npy + RGB .png</span></li>
+                        <li><span>License</span><span>CC BY-NC-SA 4.0</span></li>
+                    </ul>
+                    <a class="go" href="https://huggingface.co/datasets/ZZH-qwq/Bricker" target="_blank"
+                        rel="noopener">huggingface.co/datasets/ZZH-qwq/Bricker &rarr;</a>
+                </div>
             </div>
         </section>
-        <!-- End dataset section -->
 
-
-        <!--BibTeX citation -->
-        <section class="section hero" id="BibTeX">
-            <div class="container is-max-desktop content">
-                <div class="bibtex-header">
-                    <h2 class="title">BibTeX</h2>
-                    <button class="copy-bibtex-btn" onclick="copyBibTeX()" title="Copy BibTeX to clipboard">
-                        <i class="fas fa-copy"></i>
-                        <span class="copy-text">Copy</span>
-                    </button>
+        <!-- ---------------------------------------------------------------- -->
+        <section class="sec model" id="model">
+            <div class="sec-head">
+                <div class="num"><i></i>03 &nbsp;Model</div>
+                <div>
+                    <h2>BRACE</h2>
+                    <p class="lede">A frequency prior says where the banding lives; cross-attention over the bracket
+                        decides which frame to trust.</p>
                 </div>
-                <pre id="bibtex-code"><code>@article{zhou2026brace,
-  title={{Bricker to BRACE}: A Bracket Exposure RAW Dataset and Restoration Model for Flicker-Banding},
-  author={Zihan, Zhou and Libo, Zhu and Jue, Gong and Zhiyi, Zhou and Jiezhang, Cao and Yong, Guo and Yulun, Zhang},
-  journal={arXiv preprint arXiv:2606.29845},
-  year={2026}
+            </div>
+
+            <figure class="fig">
+                <a class="zoom" href="assets/figs/structure.jpg" target="_blank" rel="noopener"><img
+                        src="assets/figs/structure.jpg" width="2200" height="695"
+                        alt="BRACE architecture, banding frequency analysis and the SFC metric"></a>
+                <figcaption><span class="label">Fig. 3</span><b>(a)</b> pipeline. <b>(b)</b> FABP: the dominant peak
+                    tracks PWM banding and its shift to the screen's own periodicity, with the energy-ratio
+                    distribution. <b>(c)</b> SFC.</figcaption>
+            </figure>
+
+            <div class="split even">
+                <div class="callout rose">
+                    <div class="card-head">
+                        <div>
+                            <div class="k">Code</div>
+                            <div class="v">Training and evaluation</div>
+                        </div>
+                        <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.17c-3.2.7-3.88-1.36-3.88-1.36-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.69 5.41-5.25 5.69.41.35.78 1.05.78 2.12v3.14c0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5z"/></svg></span>
+                    </div>
+                    <a class="go" href="https://github.com/ZZH-qwq/BRACE" target="_blank"
+                        rel="noopener">github.com/ZZH-qwq/BRACE &rarr;</a>
+                </div>
+
+                <div class="callout rose">
+                    <div class="card-head">
+                        <div>
+                            <div class="k">Weights</div>
+                            <div class="v">Released checkpoints</div>
+                        </div>
+                        <span class="ico"><span class="emoji" aria-hidden="true">🤗</span></span>
+                    </div>
+                    <a class="go" href="https://huggingface.co/ZZH-qwq/BRACE" target="_blank"
+                        rel="noopener">huggingface.co/ZZH-qwq/BRACE &rarr;</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ---------------------------------------------------------------- -->
+        <section class="sec" id="results">
+            <div class="sec-head">
+                <div class="num"><i></i>04 &nbsp;Results</div>
+                <div>
+                    <h2>Results on Bricker-Syn and Bricker-Real</h2>
+                    <p class="lede">BRACE leads every metric on both, including SFC, which measures how much
+                        banding-direction energy survives in the output.</p>
+                </div>
+            </div>
+
+            <div class="table-wrap">
+                <table class="res">
+                    <thead>
+                        <tr>
+                            <th rowspan="2" style="text-align:left">Method</th>
+                            <th colspan="5" class="sep">Bricker-Syn</th>
+                            <th colspan="6" class="sep">Bricker-Real</th>
+                        </tr>
+                        <tr>
+                            <th class="sep">PSNR&uarr;</th>
+                            <th>SSIM&uarr;</th>
+                            <th>LPIPS&darr;</th>
+                            <th>DISTS&darr;</th>
+                            <th>MSSWD&darr;</th>
+                            <th class="sep">PSNR&uarr;</th>
+                            <th>SSIM&uarr;</th>
+                            <th>LPIPS&darr;</th>
+                            <th>DISTS&darr;</th>
+                            <th>MSSWD&darr;</th>
+                            <th>SFC&darr;</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th>Burstormer</th>
+                            <td class="sep">24.59</td>
+                            <td>0.8156</td>
+                            <td>0.3240</td>
+                            <td>0.2012</td>
+                            <td>1.2731</td>
+                            <td class="sep">24.92</td>
+                            <td>0.7480</td>
+                            <td>0.4374</td>
+                            <td>0.2398</td>
+                            <td>1.3537</td>
+                            <td>0.5153</td>
+                        </tr>
+                        <tr>
+                            <th>HDRFlow</th>
+                            <td class="sep">6.62</td>
+                            <td>0.1160</td>
+                            <td>0.8224</td>
+                            <td>0.5924</td>
+                            <td>7.4281</td>
+                            <td class="sep">6.75</td>
+                            <td>0.1287</td>
+                            <td>0.7883</td>
+                            <td>0.4565</td>
+                            <td>6.2348</td>
+                            <td>17.6967</td>
+                        </tr>
+                        <tr>
+                            <th>TMRNet</th>
+                            <td class="sep second">26.79</td>
+                            <td class="second">0.8708</td>
+                            <td class="second">0.2560</td>
+                            <td>0.2419</td>
+                            <td>0.7040</td>
+                            <td class="sep">23.63</td>
+                            <td class="second">0.7704</td>
+                            <td>0.2820</td>
+                            <td>0.1797</td>
+                            <td>1.0473</td>
+                            <td>1.1135</td>
+                        </tr>
+                        <tr>
+                            <th>FlickerFormer</th>
+                            <td class="sep">24.86</td>
+                            <td>0.5771</td>
+                            <td>0.4159</td>
+                            <td class="second">0.2048</td>
+                            <td class="second">0.5779</td>
+                            <td class="sep second">25.49</td>
+                            <td>0.6690</td>
+                            <td class="second">0.1977</td>
+                            <td class="second">0.1361</td>
+                            <td class="second">0.6615</td>
+                            <td class="second">0.4036</td>
+                        </tr>
+                        <tr class="ours">
+                            <th>BRACE</th>
+                            <td class="sep best">28.44</td>
+                            <td class="best">0.8823</td>
+                            <td class="best">0.2050</td>
+                            <td class="best">0.1606</td>
+                            <td class="best">0.5102</td>
+                            <td class="sep best">28.15</td>
+                            <td class="best">0.8007</td>
+                            <td class="best">0.1925</td>
+                            <td class="best">0.1113</td>
+                            <td class="best">0.2052</td>
+                            <td class="best">0.1847</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="legend-line">
+                <span><i class="sw-best"></i>Best</span>
+                <span><i class="sw-second"></i>Second best</span>
+            </div>
+
+            <div class="ba-grid">
+                <div>
+                    <div class="ba" role="slider" tabindex="0" aria-label="Before and after, interface capture"
+                        aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" style="--x:50%">
+                        <img loading="lazy" decoding="async" src="assets/images/scene1_LQ.jpg" width="358" height="358" alt="Input with banding">
+                        <img loading="lazy" decoding="async" class="top" src="assets/images/scene1_OURS.jpg" width="358" height="358"
+                            alt="BRACE output">
+                        <div class="handle"></div>
+                        <span class="tag l">Input</span>
+                        <span class="tag r">BRACE</span>
+                    </div>
+                    <div class="ba-cap">UI &middot; colour shift</div>
+                </div>
+                <div>
+                    <div class="ba" role="slider" tabindex="0" aria-label="Before and after, package capture"
+                        aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" style="--x:50%">
+                        <img loading="lazy" decoding="async" src="assets/images/scene2_LQ.jpg" width="358" height="358" alt="Input with banding">
+                        <img loading="lazy" decoding="async" class="top" src="assets/images/scene2_OURS.jpg" width="358" height="358"
+                            alt="BRACE output">
+                        <div class="handle"></div>
+                        <span class="tag l">Input</span>
+                        <span class="tag r">BRACE</span>
+                    </div>
+                    <div class="ba-cap">Packaging &middot; green cast</div>
+                </div>
+                <div>
+                    <div class="ba" role="slider" tabindex="0" aria-label="Before and after, document capture"
+                        aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" style="--x:50%">
+                        <img loading="lazy" decoding="async" src="assets/images/scene3_LQ.jpg" width="358" height="358" alt="Input with banding">
+                        <img loading="lazy" decoding="async" class="top" src="assets/images/scene3_OURS.jpg" width="358" height="358"
+                            alt="BRACE output">
+                        <div class="handle"></div>
+                        <span class="tag l">Input</span>
+                        <span class="tag r">BRACE</span>
+                    </div>
+                    <div class="ba-cap">Document &middot; fine stripes</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ---------------------------------------------------------------- -->
+        <section class="sec" id="bibtex">
+            <div class="sec-head">
+                <div class="num"><i></i>BibTeX</div>
+                <div>
+                    <h2>Cite</h2>
+                </div>
+            </div>
+            <div class="bib">
+                <button id="copy-bib" type="button">Copy</button>
+                <pre id="bib-code"><code>@inproceedings{zhou2026brace,
+  title     = {{Bricker to BRACE}: A Bracket Exposure RAW Dataset and Restoration Model for Flicker-Banding},
+  author    = {Zhou, Zihan and Zhu, Libo and Gong, Jue and Zhou, Zhiyi and Cao, Jiezhang and Guo, Yong and Zhang, Yulun},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year      = {2026}
 }</code></pre>
             </div>
         </section>
-        <!--End BibTeX citation -->
 
+    </div>
 
-        <footer class="footer">
-            <div class="container">
-                <div class="columns is-centered">
-                    <div class="column is-8">
-                        <div class="content">
-
-                            <p>
-                                This page was built using the <a
-                                    href="https://github.com/eliahuhorwitz/Academic-project-page-template"
-                                    target="_blank">Academic Project Page Template</a> which was adopted from the <a
-                                    href="https://nerfies.github.io" target="_blank">Nerfies</a> project page.
-                                This website is licensed under a <a rel="license"
-                                    href="http://creativecommons.org/licenses/by-sa/4.0/" target="_blank">Creative
-                                    Commons Attribution-ShareAlike 4.0 International License</a>.
-                            </p>
-
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </footer>
-
-    </main>
+    <script src="assets/frames/frames.js"></script>
+    <script src="assets/js/player.js"></script>
+    <script src="assets/js/fbdemo.js"></script>
 </body>
 
 </html>

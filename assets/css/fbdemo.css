@@ -1,0 +1,452 @@
+/* ==========================================================================
+   Flicker-banding stage
+   Class contract expected by assets/js/player.js:
+   .stage(--ar,--panel-h,.is-playing,.is-square) .stage-top .tabs .tab
+   .panels .panel .canvas-wrap canvas .stage-loading .controls .play
+   .filmstrip(--thumb-h) .film-track .film-thumbs .film-cursor .cycle-mark
+   .readout .main .sub  /  .mode-pane.is-active
+   ========================================================================== */
+
+.stage {
+    --ar: 1.6;
+    --panel-h: 340px;
+    position: relative;
+    background: var(--stage);
+    padding: 14px 14px 12px;
+    color: #e9ebef;
+}
+
+.stage * {
+    box-sizing: border-box;
+}
+
+/* wrapper for the two switchable panes: one dark block, two stages inside */
+.fb-complex {
+    background: var(--stage);
+    padding: 14px 14px 12px;
+}
+
+.fb-complex .stage {
+    background: transparent;
+    padding: 0;
+}
+
+.fb-tabs {
+    display: flex;
+    padding: 0 1px 12px;
+}
+
+.stage-top {
+    display: flex;
+    align-items: center;
+    min-height: 30px;
+    padding: 0 1px 12px;
+    gap: 10px;
+}
+
+.tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.tab {
+    appearance: none;
+    border: 2px solid #6b7481;
+    background: transparent;
+    color: #ccd2da;
+    padding: 7px 12px 6px;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: color 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+}
+
+.tab:hover {
+    color: #fff;
+    border-color: #98a1ae;
+}
+
+.tab.is-active {
+    background: #f2f2ee;
+    border-color: #f2f2ee;
+    color: #0b0d10;
+}
+
+.panels {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 6px;
+}
+
+.panel {
+    flex: 0 0 auto;
+    margin: 0;
+}
+
+.canvas-wrap {
+    position: relative;
+    height: var(--panel-h);
+    aspect-ratio: var(--ar);
+    overflow: hidden;
+    border: 1px solid #24272c;
+    background: #000;
+}
+
+.stage.is-square .panel {
+    flex: 0 0 auto;
+}
+
+.stage.is-square .canvas-wrap {
+    height: calc(var(--panel-h) * 1.06);
+    width: auto;
+    aspect-ratio: 1;
+}
+
+.stage canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.panel figcaption {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 1px 0;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #b6bdc7;
+}
+
+.panel .tag {
+    color: #d9dde3;
+}
+
+.legend {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 9.5px;
+    color: #b0b7c1;
+    white-space: nowrap;
+}
+
+.legend .bar {
+    width: 42px;
+    height: 4px;
+    background: linear-gradient(90deg, #000 0%, #808080 50%, #fff 100%);
+    border: 1px solid #2b3037;
+}
+
+.stage-loading {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    background: rgba(8, 10, 13, 0.76);
+    color: #c3c9d2;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+}
+
+.stage-loading.is-on {
+    opacity: 1;
+}
+
+.spinner {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.16);
+    border-top-color: #fff;
+    animation: fb-spin 0.8s linear infinite;
+}
+
+@keyframes fb-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ---------- controls: [play] [filmstrip] [readout] ----------------------- */
+
+.controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 13px 1px 0;
+}
+
+.play {
+    flex: 0 0 auto;
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border: 2px solid #7d858f;
+    background: transparent;
+    color: #eef0f3;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.play:hover {
+    background: #f2f2ee;
+    border-color: #f2f2ee;
+    color: #0b0d10;
+}
+
+.play svg {
+    width: 12px;
+    height: 12px;
+    fill: currentColor;
+}
+
+.icon-pause {
+    display: none;
+}
+
+.is-playing .icon-play {
+    display: none;
+}
+
+.is-playing .icon-pause {
+    display: block;
+}
+
+.readout {
+    flex: 0 0 auto;
+    min-width: 150px;
+    text-align: right;
+    white-space: nowrap;
+}
+
+.readout .main {
+    font-family: var(--mono);
+    font-size: 15px;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.1;
+    color: #eef0f3;
+}
+
+.readout .sub {
+    margin-top: 4px;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.05em;
+    color: #b0b7c1;
+    font-variant-numeric: tabular-nums;
+}
+
+/* ---------- filmstrip ---------------------------------------------------- */
+
+.filmstrip {
+    --thumb-h: 56px;
+    --thumb-w: calc(var(--thumb-h) * var(--ar, 1.6));
+    flex: 0 0 auto;
+    position: relative;
+    margin: 0;
+    padding: 17px 8px 21px;
+    border: 1px solid #3a424c;
+    background: #101318;
+    cursor: ew-resize;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.filmstrip:focus-visible {
+    outline: 2px solid var(--b2);
+    outline-offset: 3px;
+}
+
+.film-track {
+    position: relative;
+    height: var(--thumb-h);
+    margin: 0 auto;
+}
+
+.film-thumbs {
+    position: absolute;
+    inset: 0;
+}
+
+.film-thumb {
+    position: absolute;
+    top: 0;
+    left: calc((100% - var(--thumb-w)) * var(--pos, 0));
+    width: var(--thumb-w);
+    height: 100%;
+    object-fit: cover;
+    border: 1px solid #414954;
+    opacity: 0.72;
+    pointer-events: none;
+    -webkit-user-drag: none;
+}
+
+.film-label {
+    position: absolute;
+    top: calc(var(--thumb-h) + 5px);
+    left: calc((100% - var(--thumb-w)) * var(--pos, 0));
+    width: var(--thumb-w);
+    text-align: center;
+    font-family: var(--mono);
+    font-size: 8.5px;
+    letter-spacing: 0.04em;
+    color: #aeb5bf;
+    white-space: nowrap;
+    pointer-events: none;
+}
+
+.film-cursor {
+    position: absolute;
+    top: 0;
+    left: calc((100% - var(--thumb-w)) * var(--p, 0));
+    width: var(--thumb-w);
+    height: var(--thumb-h);
+    border: 2px solid #d7dee8;
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.85), 0 0 12px rgba(215, 222, 232, 0.25);
+    pointer-events: none;
+    z-index: 2;
+}
+
+.filmstrip.is-dragging .film-cursor {
+    background: rgba(215, 222, 232, 0.14);
+}
+
+.cycle-mark {
+    position: absolute;
+    top: 0;
+    height: var(--thumb-h);
+    left: calc((100% - var(--thumb-w)) * var(--cycle, 0.761) + var(--thumb-w) * 0.5);
+    border-left: 1px dashed rgba(231, 188, 41, 0.75);
+    pointer-events: none;
+    z-index: 1;
+}
+
+.cycle-mark span {
+    position: absolute;
+    top: -14px;
+    left: 4px;
+    font-family: var(--mono);
+    font-size: 8.5px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--y2);
+    white-space: nowrap;
+}
+
+/* ---------- section-2 panes ---------------------------------------------- */
+
+.mode-pane {
+    display: none;
+}
+
+.mode-pane.is-active {
+    display: block;
+}
+
+/* ---------- responsive --------------------------------------------------- */
+
+@media (max-width: 920px) {
+    .stage {
+        padding: 10px 10px 8px;
+    }
+
+    .panels {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .panel {
+        width: 100%;
+    }
+
+    .canvas-wrap {
+        height: auto;
+        width: 100%;
+        aspect-ratio: var(--ar);
+    }
+
+    /* square panes match the height of the 16:10 frames (1 / 1.6 = 62.5%) */
+    .stage.is-square .panel {
+        width: 62.5%;
+        margin: 0 auto;
+    }
+
+    .stage.is-square .canvas-wrap {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 1;
+    }
+
+    .controls {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .play {
+        order: 1;
+    }
+
+    .readout {
+        order: 2;
+        margin-left: auto;
+        min-width: 132px;
+    }
+
+    .filmstrip {
+        order: 3;
+        flex: 1 0 100%;
+        width: 100%;
+        --thumb-h: 42px;
+        padding: 15px 6px 19px;
+    }
+
+    .film-label {
+        top: calc(var(--thumb-h) + 4px);
+        font-size: 7.5px;
+    }
+
+    .readout .main {
+        font-size: 13px;
+    }
+
+    .tab {
+        font-size: 9.5px;
+        padding: 6px 10px 5px;
+    }
+}
+
+@media (max-width: 520px) {
+    .filmstrip {
+        --thumb-h: 34px;
+    }
+
+    .film-label,
+    .cycle-mark span {
+        font-size: 6.5px;
+    }
+
+    .panel figcaption {
+        font-size: 9px;
+    }
+}
