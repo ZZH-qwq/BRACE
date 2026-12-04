@@ -64,21 +64,26 @@
             root: "#fb-exposure",
             mode: "exposure",
             defaultScene: "anime",
-            preload: false,
+            preload: true,
             autoPlay: false,
             keyboard: false
         });
 
-        /* play while the stage is on screen, pause when it leaves */
+        /* play while the stage is on screen, pause when it leaves; a manual
+           pause wins over the automatic one */
+        var userPaused = false;
+        var playBtn = exposureStage.querySelector('[data-role="play"]');
+        if (playBtn) {
+            playBtn.addEventListener("click", function () {
+                setTimeout(function () { userPaused = !exposure.playing; }, 0);
+            });
+        }
+
         if (!reduceMotion && "IntersectionObserver" in window) {
-            var started = false;
             var playObserver = new IntersectionObserver(function (entries) {
                 entries.forEach(function (entry) {
                     if (entry.isIntersecting && entry.intersectionRatio > 0.4) {
-                        if (!started) {
-                            started = true;
-                            exposure.play();
-                        }
+                        if (!userPaused) exposure.play();
                     } else if (exposure.playing) {
                         exposure.pause();
                     }
@@ -109,7 +114,7 @@
             root: "#fb-color",
             mode: "color",
             defaultScene: "color",
-            preload: false,
+            preload: true,
             autoPlay: false,
             keyboard: false
         });
@@ -118,7 +123,7 @@
             root: "#fb-chunk",
             mode: "chunk",
             defaultScene: "chunk",
-            preload: false,
+            preload: true,
             autoPlay: false,
             keyboard: false
         });

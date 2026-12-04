@@ -73,14 +73,19 @@
                 }
 
                 ensure(center, ahead) {
+                    const plan = this.player.plan;
                     const start = Math.max(0, center - 1);
                     const end = Math.min(this.player.count - 1, center + ahead);
                     for (let i = start; i <= end; i++) {
+                        if (plan && plan.indexOf(i) === -1) continue;
                         this.load(i, "render");
                         if (this.player.mode !== "color") this.load(i, "mask");
                     }
                     for (const key of Array.from(this.images.keys())) {
                         const index = parseInt(key, 10);
+                        /* keep the whole first-pass playlist resident, it is
+                           played later than the lookahead window reaches */
+                        if (plan && plan.indexOf(index) !== -1) continue;
                         if (index < center - 1 || index > center + ahead) this.images.delete(key);
                     }
                 }
@@ -98,6 +103,10 @@
                     this.mode = options.mode || "exposure";
                     this.scene = options.defaultScene;
                     this.preload = options.preload !== false;
+                    this.painted = -1;    // index currently on screen
+                    this.plan = null;     // first-pass playlist (strip frames + extra frames)
+                    this.filled = false;  // strip thumbnails are in
+                    this.filling = false;
                     this.autoPlay = options.autoPlay === true;
                     this.keyboard = options.keyboard === true;
 
@@ -272,6 +281,9 @@
                     this.strip.setAttribute("aria-valuemax", String(this.count - 1));
 
                     this.index = 0;
+                    this.painted = -1;
+                    this.filled = false;
+                    this.filling = false;
                     this.updateCyclePosition();
                     this.layoutFilmstrip();
                     this.syncUI();
@@ -286,9 +298,64 @@
 
                     this.showLoading(true);
                     this.setIndex(0).then(() => {
+                        if (this.filled) this.showLoading(false);
                         if (playing) this.play();
                     });
                     this.fit();
+                }
+
+                /* The strip thumbnails are the guaranteed minimum: nothing
+                   starts until they and their masks are in. Their timings also
+                   size the first-pass playlist, since they are the only
+                   sample of this link's speed. */
+                onThumbsLoaded(elapsedMs, count) {
+                    if (this.filled || this.filling) return;
+                    this.filling = true;
+
+                    /* one thumbnail is one file; a played frame costs two
+                       (render + mask), so halve the measured rate to see how
+                       many frames one pass can hold */
+                    const rate = count / (Math.max(1, elapsedMs) / 1000);
+                    const passSeconds = this.count / FPS;
+                    const budget = Math.max(4, Math.floor((rate * passSeconds) / 2));
+
+                    /* the strip frames are already cached, so the budget buys
+                       this many extra frames; each one splits the widest
+                       remaining gap, which keeps the playlist evenly spread */
+                    const keys = this.keyframes.slice().sort((x, y) => x - y);
+                    const extra = Math.max(0, Math.min(budget, this.count - keys.length));
+                    const frames = keys.slice();
+                    for (let j = 0; j < extra; j++) {
+                        let at = -1;
+                        let widest = 1;
+                        for (let k = 0; k + 1 < frames.length; k++) {
+                            const span = frames[k + 1] - frames[k];
+                            if (span > widest) { widest = span; at = k; }
+                        }
+                        if (at < 0) break;
+                        frames.splice(at + 1, 0, Math.round((frames[at] + frames[at + 1]) / 2));
+                    }
+                    if (keys.length > 1 && budget < this.count) {
+                        this.plan = Array.from(new Set(frames)).sort((x, y) => x - y);
+                        this.planPos = 0;
+                    }
+                    const done = () => {
+                        this.filling = false;
+                        this.filled = true;
+                        this.showLoading(false);
+                        if (this.startWhenFilled) {
+                            this.startWhenFilled = false;
+                            this.play();
+                        }
+                    };
+
+                    /* the strip frames are the floor of the first pass, masks
+                       included: nothing starts until all of them are in */
+                    const jobs = [];
+                    if (this.mode !== "color") {
+                        this.keyframes.forEach((i) => jobs.push(this.store.load(i, "mask")));
+                    }
+                    Promise.all(jobs).then(done, done);
                 }
 
                 updateCyclePosition() {
@@ -311,6 +378,7 @@
                 }
 
                 async setIndex(index) {
+                    this.plan = null;
                     this.index = clamp(index, 0, this.count - 1);
                     this.syncUI();
 
@@ -328,7 +396,8 @@
                     }
 
                     this.paint(renderImage, secondaryImage);
-                    this.showLoading(false);
+                    this.painted = this.index;
+                    if (this.filled) this.showLoading(false);
                     this.store.ensure(this.index, this.preload ? 10 : 2);
                 }
 
@@ -408,12 +477,31 @@
                 buildFilmstrip() {
                     this.thumbsEl.innerHTML = "";
                     const total = Math.max(1, this.keyframes.length - 1);
+                    if (!this.keyframes.length) {
+                        this.onThumbsLoaded(0, 1);
+                        return;
+                    }
+                    const store = this.store;
+                    const started = Date.now();
+                    let left = this.keyframes.length;
+                    const settle = () => {
+                        left -= 1;
+                        if (left > 0) return;
+                        this.onThumbsLoaded(Date.now() - started, this.keyframes.length);
+                    };
                     this.keyframes.forEach((frame, index) => {
                         if (frame < 0 || frame >= this.count) return;
                         const position = (index / total).toFixed(6);
 
                         const image = document.createElement("img");
                         image.className = "film-thumb";
+                        image.onload = () => {
+                            if (store === this.store) {
+                                store.images.set(store.key(frame, "render"), image);
+                            }
+                            settle();
+                        };
+                        image.onerror = settle;
                         image.src = this.store.url(frame, "render");
                         image.alt = "";
                         image.draggable = false;
@@ -438,6 +526,10 @@
                 }
 
                 play() {
+                    if (!this.filled) {          // start once the strip is in
+                        this.startWhenFilled = true;
+                        return;
+                    }
                     if (this.playing) return;
                     this.playing = true;
                     this.root.classList.add("is-playing");
@@ -457,28 +549,55 @@
                 loop(time) {
                     if (!this.playing) return;
                     this.raf = requestAnimationFrame(this.loop);
-
+                    if (!this.filled) return;   // loading screen is still up
                     if (time < this.holdUntil) return;
-                    if (!this.last) this.last = time - 1000 / FPS;
-                    if (time - this.last < 1000 / FPS) return;
+                    /* a small slack: rAF ticks land just short of 1/15 s, so a
+                       strict check would drop every fifth frame */
+                    const plan = this.plan;
+                    const stepFrames = plan ? this.count / Math.max(1, plan.length) : 1;
+                    const interval = (1000 / FPS) * stepFrames;
+                    if (!this.last) this.last = time - interval;
+                    if (time - this.last < interval - 3) return;
 
-                    const next = (this.index + 1) % this.count;
-                    const needsSecondary = this.mode !== "color";
-                    const renderImage = this.store.get(next, "render");
-                    const maskImage = needsSecondary ? this.store.get(next, "mask") : null;
-
-                    if (!renderImage || (needsSecondary && !maskImage)) {
-                        this.last = time;
-                        this.store.ensure(next, this.preload ? 12 : 2);
-                        return;
+                    /* walk the playlist (or the whole sequence on later
+                       passes), keeping every pass the same duration */
+                    let next;
+                    let wrapped;
+                    if (plan && plan.length > 1) {
+                        const pos = (this.planPos + 1) % plan.length;
+                        wrapped = pos === 0;
+                        this.planPos = pos;
+                        next = plan[pos];
+                    } else {
+                        next = (this.index + 1) % this.count;
+                        wrapped = next <= this.index;
                     }
+                    const needsSecondary = this.mode !== "color";
 
                     this.last = time;
                     this.index = next;
-                    this.paint(renderImage, maskImage);
                     this.syncUI();
-                    this.store.ensure(this.index, this.preload ? 10 : 2);
 
+                    /* paint the newest frame that has arrived, so a late frame
+                       still shows up instead of being skipped by the playhead */
+                    let show = -1;
+                    for (let i = this.index; i > this.painted; i--) {
+                        if (!this.store.get(i, "render")) continue;
+                        if (needsSecondary && !this.store.get(i, "mask")) continue;
+                        show = i;
+                        break;
+                    }
+                    if (show >= 0) {
+                        this.painted = show;
+                        this.paint(this.store.get(show, "render"),
+                            needsSecondary ? this.store.get(show, "mask") : null);
+                    }
+                    this.store.ensure(this.index, this.preload ? 10 : 3);
+
+                    if (wrapped) {
+                        this.plan = null;      // second pass: every frame
+                        this.painted = -1;
+                    }
                     if (this.index === this.count - 1) this.holdUntil = time + HOLD_MS;
                 }
 
